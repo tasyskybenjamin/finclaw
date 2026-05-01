@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>资讯首页 · ClawInvest</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">Claw<span>Invest</span></div>
+      <div class="top-actions">
+        <span class="chip active">资讯</span>
+        <span class="chip">专题</span>
+      </div>
+    </header>
+    <nav class="nav">
+      <a href="./index.html">页面入口</a>
+      <a class="active" href="./news-home.html">资讯</a>
+      <a href="./live-feed.html">快讯</a>
+      <a href="./calendar.html">日历</a>
+      <a href="./search-agent.html">AI 搜索</a>
+    </nav>
+    <div class="ticker">
+      <span>上证 <b class="good">+0.78%</b></span>
+      <span>恒生 <b class="bad">-0.22%</b></span>
+      <span>纳指 <b class="good">+1.06%</b></span>
+      <span>WTI原油 <b class="bad">-0.31%</b></span>
+      <span>更新时间 00:18</span>
+    </div>
+    <main class="content">
+      <div class="page-grid">
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">要闻与专题</h3>
+            <div class="toolbar" id="news-tabs">
+              <span class="chip active" data-filter="all">全部</span>
+              <span class="chip" data-filter="macro">宏观</span>
+              <span class="chip" data-filter="tech">科技</span>
+              <span class="chip" data-filter="earnings">财报</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <article class="hero">
+              <h2>美国 GDP 与 PCE 同日发布，利率路径预期再次分化</h2>
+              <p>市场继续围绕“增长韧性 vs 通胀黏性”定价。债券收益率和科技成长板块波动放大，风险资产情绪短线切换。</p>
+              <div class="meta">
+                <span class="severity mid">中影响</span>
+                <span>宏观组</span>
+                <span>00:09</span>
+              </div>
+            </article>
+            <div class="list" id="news-list" style="margin-top: 12px;"></div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="card-header">
+            <h3 class="card-title">市场脉搏</h3>
+            <span class="chip">实时</span>
+          </div>
+          <div class="card-body">
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="name">北向资金净流入</div>
+                <div class="value">+42.6 亿</div>
+              </div>
+              <div class="kpi">
+                <div class="name">美债10Y</div>
+                <div class="value">4.31%</div>
+              </div>
+              <div class="kpi">
+                <div class="name">黄金现货</div>
+                <div class="value">$2,287</div>
+              </div>
+              <div class="kpi">
+                <div class="name">恐慌指数 VIX</div>
+                <div class="value">15.9</div>
+              </div>
+            </div>
+            <div style="margin-top: 14px;" class="list">
+              <div class="item">
+                <h4>专题：AI 基建资本开支链条</h4>
+                <p>从云厂商 Capex 到电力基础设施，追踪超预期增速环节。</p>
+              </div>
+              <div class="item">
+                <h4>快捷入口：跳转 7x24 快讯</h4>
+                <p><a href="./live-feed.html" style="color:var(--brand);">查看同主题实时追踪</a></p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script>
+    const data = [
+      { title: "礼来上调全年营收指引，GLP-1 销售延续高增", source: "财报", time: "00:03", tag: "earnings" },
+      { title: "四大云厂商同步提高资本开支，算力与电力链条再受关注", source: "科技", time: "23:56", tag: "tech" },
+      { title: "欧洲央行按兵不动，市场押注下半年宽松窗口", source: "宏观", time: "23:48", tag: "macro" },
+      { title: "日本外汇干预传闻再起，日元波动率抬升", source: "宏观", time: "23:30", tag: "macro" }
+    ];
+
+    const list = document.getElementById("news-list");
+    const tabs = document.getElementById("news-tabs");
+
+    function render(filter) {
+      const rows = data.filter((d) => filter === "all" || d.tag === filter);
+      list.innerHTML = rows.map((row) => `
+        <article class="item">
+          <h4>${row.title}</h4>
+          <p>${row.source} · ${row.time}</p>
+          <div class="meta"><span class="chip">${row.tag}</span><span><a href="./search-agent.html" style="color:var(--brand);">AI 解读</a></span></div>
+        </article>
+      `).join("");
+    }
+
+    tabs.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!target.dataset.filter) return;
+      tabs.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      target.classList.add("active");
+      render(target.dataset.filter);
+    });
+
+    render("all");
+  </script>
+</body>
+</html>

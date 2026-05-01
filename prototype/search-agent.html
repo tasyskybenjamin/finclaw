@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 搜索入口 · ClawInvest</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">Claw<span>Invest</span></div>
+      <div class="top-actions">
+        <span class="chip active">AI 搜索 Beta</span>
+      </div>
+    </header>
+    <nav class="nav">
+      <a href="./index.html">页面入口</a>
+      <a href="./news-home.html">资讯</a>
+      <a href="./live-feed.html">快讯</a>
+      <a href="./calendar.html">日历</a>
+      <a class="active" href="./search-agent.html">AI 搜索</a>
+    </nav>
+    <main class="content">
+      <div class="page-grid">
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">自然语言投资问题</h3>
+            <span class="chip">P1 占位能力</span>
+          </div>
+          <div class="card-body">
+            <textarea id="query" class="input">帮我总结今天美国宏观数据对科技成长股的影响，并给出明日观察要点。</textarea>
+            <div class="toolbar" style="margin-top: 10px;" id="templates">
+              <span class="chip" data-template="今夜财报超预期公司里，哪些是中期基本面改善而非一次性因素？">财报质量分析</span>
+              <span class="chip" data-template="如果本周核心通胀再次超预期，哪些资产更容易受冲击？">宏观冲击映射</span>
+              <span class="chip" data-template="请按风险等级给出未来48小时重点跟踪事件。">48小时事件追踪</span>
+            </div>
+            <div class="toolbar" style="margin-top: 12px;">
+              <button class="btn" id="ask-btn">生成结构化回答</button>
+              <button class="btn ghost" id="clear-btn">清空</button>
+            </div>
+            <div id="result" style="margin-top: 14px; display: grid; gap: 10px;"></div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="card-header">
+            <h3 class="card-title">最近查询</h3>
+          </div>
+          <div class="card-body">
+            <div class="list">
+              <article class="item">
+                <h4>Q：PCE 符合预期为何成长股仍波动？</h4>
+                <p>查看回答</p>
+              </article>
+              <article class="item">
+                <h4>Q：日元干预对港股资金有何外溢影响？</h4>
+                <p>查看回答</p>
+              </article>
+              <article class="item">
+                <h4>回跳资讯与快讯</h4>
+                <p><a href="./news-home.html" style="color:var(--brand);">资讯</a> · <a href="./live-feed.html" style="color:var(--brand);">快讯</a></p>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script>
+    const query = document.getElementById("query");
+    const result = document.getElementById("result");
+    const askBtn = document.getElementById("ask-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const templates = document.getElementById("templates");
+
+    function renderMockAnswer(text) {
+      result.innerHTML = `
+        <section class="result-card">
+          <h4>结论</h4>
+          <p>当前风险偏好受利率预期和财报分化共同驱动，成长股短线波动上升但结构性机会仍在。</p>
+        </section>
+        <section class="result-card">
+          <h4>依据</h4>
+          <p>1) 核心通胀粘性仍在；2) 龙头科技资本开支预期上调；3) 资金在“高确定性现金流”和“高弹性主题”间切换。</p>
+        </section>
+        <section class="result-card">
+          <h4>相关标的（占位）</h4>
+          <p>云计算基础设施、电力设备、高端制造链条。输入问题：${text}</p>
+        </section>
+      `;
+    }
+
+    askBtn.addEventListener("click", () => {
+      const text = query.value.trim();
+      if (!text) return;
+      renderMockAnswer(text);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      query.value = "";
+      result.innerHTML = "";
+    });
+
+    templates.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!target.dataset.template) return;
+      query.value = target.dataset.template;
+      templates.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      target.classList.add("active");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7x24 快讯 · ClawInvest</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">Claw<span>Invest</span></div>
+      <div class="top-actions">
+        <span class="chip active">7x24 快讯</span>
+      </div>
+    </header>
+    <nav class="nav">
+      <a href="./index.html">页面入口</a>
+      <a href="./news-home.html">资讯</a>
+      <a class="active" href="./live-feed.html">快讯</a>
+      <a href="./calendar.html">日历</a>
+      <a href="./search-agent.html">AI 搜索</a>
+    </nav>
+    <main class="content">
+      <div class="page-grid">
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">实时快讯流</h3>
+            <div class="toolbar" id="feed-filters">
+              <span class="chip active" data-filter="all">全部</span>
+              <span class="chip" data-filter="macro">宏观</span>
+              <span class="chip" data-filter="company">公司</span>
+              <span class="chip" data-filter="policy">政策</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="flow" id="feed-list"></div>
+            <div style="margin-top: 12px;">
+              <button id="load-more" class="btn ghost">加载更多（模拟）</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="card-header">
+            <h3 class="card-title">风险提示</h3>
+          </div>
+          <div class="card-body">
+            <div class="list">
+              <article class="item">
+                <h4>美元指数短线走强</h4>
+                <p>对黄金、成长股估值构成短线压制。</p>
+              </article>
+              <article class="item">
+                <h4>本周事件拥挤</h4>
+                <p>非农与财报密集，建议提高仓位调整频率。</p>
+              </article>
+              <article class="item">
+                <h4>跳转财经日历</h4>
+                <p><a href="./calendar.html" style="color:var(--brand);">添加重点事件监控</a></p>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script>
+    const data = [
+      { time: "00:20", title: "美国 3 月核心 PCE 同比 3.2%，符合市场预期", tag: "macro", level: "mid" },
+      { time: "00:15", title: "礼来 Q1 收入同比大幅增长并上调指引", tag: "company", level: "high" },
+      { time: "00:11", title: "日本外汇干预传闻带动日元快速拉升", tag: "policy", level: "high" },
+      { time: "00:07", title: "四大云厂商资本开支预期上修", tag: "company", level: "mid" },
+      { time: "00:02", title: "欧洲央行维持利率不变", tag: "macro", level: "mid" },
+      { time: "23:54", title: "北水净买入维持高抛低吸节奏", tag: "policy", level: "low" }
+    ];
+
+    const list = document.getElementById("feed-list");
+    const filters = document.getElementById("feed-filters");
+    const more = document.getElementById("load-more");
+    let count = 4;
+    let active = "all";
+
+    function severityClass(level) {
+      if (level === "high") return "severity high";
+      if (level === "mid") return "severity mid";
+      return "severity low";
+    }
+
+    function severityText(level) {
+      if (level === "high") return "高影响";
+      if (level === "mid") return "中影响";
+      return "低影响";
+    }
+
+    function render() {
+      const rows = data
+        .filter((d) => active === "all" || d.tag === active)
+        .slice(0, count);
+      list.innerHTML = rows.map((row) => `
+        <article class="flow-item">
+          <div class="time">${row.time}</div>
+          <h5>${row.title}</h5>
+          <div class="meta">
+            <span class="${severityClass(row.level)}">${severityText(row.level)}</span>
+            <span class="chip">${row.tag}</span>
+            <a href="./search-agent.html" style="color:var(--brand);">AI 解读</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filters.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!target.dataset.filter) return;
+      filters.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      target.classList.add("active");
+      active = target.dataset.filter;
+      count = 4;
+      render();
+    });
+
+    more.addEventListener("click", () => {
+      count = Math.min(count + 2, data.length);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>股票市场情报中心 PRD v1.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        dark: '#1D2129',
+                        light: '#F2F3F5'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .toc-link-active {
+                @apply text-primary border-l-primary font-medium;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark">
+    <!-- 顶部导航 -->
+    <header class="fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-primary">股票市场情报中心 PRD v1.0</h1>
+            <div class="flex items-center gap-4">
+                <select class="border border-gray-300 rounded px-3 py-1.5 text-sm">
+                    <option>v1.0 (当前版本)</option>
+                    <option disabled>v1.1 (规划中)</option>
+                </select>
+                <span class="text-sm text-gray-500">最后更新：2026-05-01</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto pt-24 pb-20 flex gap-8">
+        <!-- 左侧目录 -->
+        <aside class="w-64 fixed h-[calc(100vh-6rem)] overflow-y-auto pr-4">
+            <nav class="space-y-1">
+                <a href="#section-0" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm toc-link-active">项目基本信息</a>
+                <a href="#section-1" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">一、需求背景</a>
+                <a href="#section-2" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">二、需求目标</a>
+                <a href="#section-3" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">三、用户与使用场景</a>
+                <a href="#section-4" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">四、需求功能清单</a>
+                <a href="#section-5" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">五、详细方案</a>
+                <a href="#section-6" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">六、业务流程图</a>
+                <a href="#section-7" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">七、异常与边界处理</a>
+                <a href="#section-8" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">八、数据追踪与埋点</a>
+                <a href="#section-9" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">九、未来演进规划</a>
+                <a href="#section-10" class="block py-2 px-3 border-l-4 border-transparent hover:bg-gray-100 rounded-r text-sm">十、附件</a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="ml-72 flex-1 max-w-4xl bg-white rounded-xl shadow-sm p-8">
+            <!-- 项目基本信息 -->
+            <section id="section-0" class="mb-12">
+                <div class="bg-blue-50 border border-blue-100 rounded-lg p-6 mb-8">
+                    <h2 class="text-lg font-semibold mb-4 text-primary">项目基本信息</h2>
+                    <table class="w-full text-sm">
+                        <tr>
+                            <td class="py-2 font-medium text-gray-600 w-24">产品名称</td>
+                            <td class="py-2">股票市场情报中心 (Stock Market Intelligence Hub)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 font-medium text-gray-600">版本号</td>
+                            <td class="py-2">v1.0</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 font-medium text-gray-600">负责人</td>
+                            <td class="py-2">产品团队</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 font-medium text-gray-600">更新日期</td>
+                            <td class="py-2">2026-05-01</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 font-medium text-gray-600">项目状态</td>
+                            <td class="py-2"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">已上线</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 需求背景 -->
+            <section id="section-1" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">一、需求背景</h2>
+                <div class="space-y-4 text-gray-700 leading-relaxed">
+                    <p>1.1 市场现状：当前投资分析工具普遍存在信息分散、交互体验差、数据更新不及时等痛点，用户需要在多个平台间切换获取信息，效率低下。</p>
+                    <p>1.2 用户痛点：
+                        <ul class="list-disc pl-6 mt-2 space-y-1">
+                            <li>信息过载杂乱，难以快速找到有价值的投资信息</li>
+                            <li>行情数据延迟，影响交易决策效率</li>
+                            <li>缺乏AI辅助分析能力，普通用户难以解读复杂市场信息</li>
+                            <li>不同平台账号体系割裂，数据无法打通</li>
+                        </ul>
+                    </p>
+                    <p>1.3 业务价值：打造一站式专业金融投研平台，整合行情、资讯、日历、AI分析能力，提升用户投研效率，通过会员增值服务实现商业化变现。</p>
+                </div>
+            </section>
+
+            <!-- 需求目标 -->
+            <section id="section-2" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">二、需求目标</h2>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">目标类型</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">描述</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">衡量指标</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">目标值</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">用户目标</td>
+                                <td class="px-6 py-4">提升用户投研效率，降低信息获取成本</td>
+                                <td>用户平均使用时长/资讯阅读完成率</td>
+                                <td>≥15分钟/次，≥60%</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">产品目标</td>
+                                <td class="px-6 py-4">打造国内领先的一站式智能投研平台</td>
+                                <td>注册用户数/DAU/MAU</td>
+                                <td>首年注册10万，DAU≥1万</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">商业化目标</td>
+                                <td class="px-6 py-4">建立成熟的会员付费体系，实现正向现金流</td>
+                                <td>付费转化率/ARPU值/复购率</td>
+                                <td>付费转化率≥5%，ARPU≥199元/年</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">性能目标</td>
+                                <td class="px-6 py-4">保障行情数据时效性，系统稳定运行</td>
+                                <td>页面加载时间/行情更新延迟/系统可用性</td>
+                                <td>首屏<2s，付费用户行情延迟<3s，可用性99.9%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 用户与使用场景 -->
+            <section id="section-3" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">三、用户与使用场景</h2>
+
+                <h3 class="text-lg font-semibold mb-4">3.1 目标用户分层</h3>
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-medium text-primary mb-2">新手散户</h4>
+                        <p class="text-sm text-gray-600">投资经验<1年，需要简单易懂的分析工具、入门资讯、AI诊股能力</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-medium text-primary mb-2">职业交易者</h4>
+                        <p class="text-sm text-gray-600">投资经验3年以上，需要实时行情、交易信号、量化策略工具</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-medium text-primary mb-2">机构分析师</h4>
+                        <p class="text-sm text-gray-600">专业投研人员，需要深度数据、研报分析、多标的对比能力</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-medium text-primary mb-2">财经媒体从业者</h4>
+                        <p class="text-sm text-gray-600">内容创作者，需要资讯聚合、热点挖掘、素材导出功能</p>
+                    </div>
+                </div>
+
+                <h3 class="text-lg font-semibold mb-4">3.2 核心用户旅程图</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">阶段</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">用户触点</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">用户行为</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">痛点/情绪</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">产品机会点</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                            <tr>
+                                <td class="px-4 py-3 whitespace-nowrap">首次访问</td>
+                                <td class="px-4 py-3">落地页/注册流程</td>
+                                <td class="px-4 py-3">浏览平台功能，注册账号</td>
+                                <td class="px-4 py-3">😐 好奇，不确定是否有价值</td>
+                                <td class="px-4 py-3">提供新手引导，展示核心价值点</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 whitespace-nowrap">日常使用</td>
+                                <td class="px-4 py-3">行情页/资讯页</td>
+                                <td class="px-4 py-3">查看持仓股行情，浏览最新资讯</td>
+                                <td class="px-4 py-3">😫 信息太多，找不到重点</td>
+                                <td class="px-4 py-3">AI智能推荐，自定义资讯标签过滤</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 whitespace-nowrap">投研分析</td>
+                                <td class="px-4 py-3">个股详情/AI分析页</td>
+                                <td class="px-4 py-3">分析个股走势，查看AI诊断报告</td>
+                                <td class="px-4 py-3">🤔 看不懂专业指标，不会分析</td>
+                                <td class="px-4 py-3">AI智能解读，可视化指标展示</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 whitespace-nowrap">决策交易</td>
+                                <td class="px-4 py-3">信号预警/策略中心</td>
+                                <td class="px-4 py-3">查看买卖信号，选择合适策略</td>
+                                <td class="px-4 py-3">😨 担心决策错误，风险高</td>
+                                <td class="px-4 py-3">风险等级标注，历史回测数据展示</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 whitespace-nowrap">付费转化</td>
+                                <td class="px-4 py-3">会员中心/增值服务页</td>
+                                <td class="px-4 py-3">对比会员权益，选择付费方案</td>
+                                <td class="px-4 py-3">🤨 不确定付费是否值得</td>
+                                <td class="px-4 py-3">提供会员试用，明确权益对比</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 需求功能清单 -->
+            <section id="section-4" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">四、需求功能清单</h2>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 flex items-center">
+                            <span class="inline-block w-2 h-2 bg-primary rounded-full mr-2"></span>
+                            模块一：行情中心 (P0 - 核心功能)
+                        </h3>
+                        <ul class="pl-6 space-y-2 text-sm">
+                            <li>✅ 股票搜索与订阅管理：支持代码/名称搜索，一键添加自选股</li>
+                            <li>✅ 热门指数展示：5大核心指数卡片，快速添加到订阅</li>
+                            <li>✅ 全球股指看板：全球主要市场指数行情，支持市场筛选</li>
+                            <li>✅ 股票详情页：行情走势、基本信息、相关资讯聚合</li>
+                            <li>⏳ 行情差异化更新：免费用户15s更新，付费用户3s实时更新</li>
+                            <li>⏳ Level2行情增值服务：十档盘口、逐笔成交数据</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 flex items-center">
+                            <span class="inline-block w-2 h-2 bg-primary rounded-full mr-2"></span>
+                            模块二：资讯中心 (P0 - 核心功能)
+                        </h3>
+                        <ul class="pl-6 space-y-2 text-sm">
+                            <li>✅ 新闻信息流：7*24小时财经资讯更新</li>
+                            <li>✅ 多维度标签系统：风险等级、行业、概念、相关标的标签</li>
+                            <li>✅ AI分析入口：每条资讯支持一键AI深度解读</li>
+                            <li>⏳ 智能推荐算法：基于用户订阅标的和偏好推送个性化资讯</li>
+                            <li>⏳ 资讯收藏与导出：支持收藏重要资讯，导出为素材</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 flex items-center">
+                            <span class="inline-block w-2 h-2 bg-primary rounded-full mr-2"></span>
+                            模块三：财经日历 (P0 - 核心功能)
+                        </h3>
+                        <ul class="pl-6 space-y-2 text-sm">
+                            <li>✅ 全球财经事件展示：按时间顺序展示经济数据、重要事件</li>
+                            <li>✅ 风险等级标注：高/中/低风险事件区分展示</li>
+                            <li>⏳ 事件提醒功能：重要事件自定义提醒</li>
+                            <li>⏳ 事件影响分析：AI预测事件对市场的潜在影响</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 flex items-center">
+                            <span class="inline-block w-2 h-2 bg-warning rounded-full mr-2"></span>
+                            模块四：AI分析中心 (P1 - 重要功能)
+                        </h3>
+                        <ul class="pl-6 space-y-2 text-sm">
+                            <li>✅ AI分析入口：各页面快速跳转AI分析</li>
+                            <li>⏳ 个股智能诊断：基本面、技术面、资金面多维度评分</li>
+                            <li>⏳ 市场情绪分析：全市场情绪指数、热点板块分析</li>
+                            <li>⏳ 持仓风险评估：上传持仓组合，智能分析风险敞口</li>
+                            <li>⏳ 研报AI解读：一键解析专业研报核心观点</li>
+                            <li>⏳ 智能预警：自定义价格、涨跌幅、事件预警</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 flex items-center">
+                            <span class="inline-block w-2 h-2 bg-warning rounded-full mr-2"></span>
+                            模块五：量化策略中心 (P1 - 重要功能)
+                        </h3>
+                        <ul class="pl-6 space-y-2 text-sm">
+                            <li>⏳ 策略市场：精选量化策略展示，支持订阅</li>
+                            <li>⏳ 策略回测：查看策略历史回测业绩，风险收益指标</li>
+                            <li>⏳ 信号推送：策略买卖信号实时推送</li>
+                            <li>⏳ 自定义策略：高级用户支持上传自定义策略</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 flex items-center">
+                            <span class="inline-block w-2 h-2 bg-success rounded-full mr-2"></span>
+                            模块六：会员与商业化 (P2 - 增值功能)
+                        </h3>
+                        <ul class="pl-6 space-y-2 text-sm">
+                            <li>⏳ 三级会员体系：免费/基础会员/高级会员</li>
+                            <li>⏳ 权益差异化：行情速度、AI功能权限、策略库、无广告等</li>
+                            <li>⏳ 支付系统：支持微信/支付宝订阅，自动续费</li>
+                            <li>⏳ 会员中心：订单管理、权益查看、续费升级</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 flex items-center">
+                            <span class="inline-block w-2 h-2 bg-gray-400 rounded-full mr-2"></span>
+                            模块七：基础功能 (P2 - 基础支撑)
+                        </h3>
+                        <ul class="pl-6 space-y-2 text-sm">
+                            <li>✅ 全局导航系统：左侧边栏+顶部二级导航</li>
+                            <li>✅ 用户账号体系：注册、登录、个人信息管理</li>
+                            <li>⏳ 合规系统：风险提示、适当性管理、免责声明</li>
+                            <li>⏳ 设置中心：个性化设置、通知管理、隐私设置</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 详细方案 -->
+            <section id="section-5" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">五、详细方案</h2>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center text-gray-500">
+                    <p>待原型确认后补充</p>
+                    <p class="text-sm mt-2">本部分将包含每个功能模块的交互流程图、规则描述、沙盒原型切片</p>
+                </div>
+            </section>
+
+            <!-- 业务流程图 -->
+            <section id="section-6" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">六、业务流程图</h2>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center text-gray-500">
+                    <p>待原型确认后补充</p>
+                    <p class="text-sm mt-2">本部分将包含核心业务流程的Mermaid流程图</p>
+                </div>
+            </section>
+
+            <!-- 异常与边界处理 -->
+            <section id="section-7" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">七、异常与边界处理</h2>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center text-gray-500">
+                    <p>待原型确认后补充</p>
+                    <p class="text-sm mt-2">本部分将包含断网、空状态、无权限、数据异常等场景的处理方案</p>
+                </div>
+            </section>
+
+            <!-- 数据追踪与埋点 -->
+            <section id="section-8" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">八、数据追踪与埋点</h2>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center text-gray-500">
+                    <p>待原型确认后补充</p>
+                    <p class="text-sm mt-2">本部分将包含核心功能的埋点规划和数据指标定义</p>
+                </div>
+            </section>
+
+            <!-- 未来演进规划 -->
+            <section id="section-9" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">九、未来演进规划</h2>
+
+                <div class="space-y-4">
+                    <div class="border-l-4 border-primary pl-4 py-2">
+                        <h4 class="font-medium">v1.0 (当前版本 - 已完成)</h4>
+                        <p class="text-sm text-gray-600 mt-1">核心功能：行情中心、资讯标签系统、财经日历、基础导航架构</p>
+                    </div>
+                    <div class="border-l-4 border-warning pl-4 py-2">
+                        <h4 class="font-medium">v1.1 (Q2 2026)</h4>
+                        <p class="text-sm text-gray-600 mt-1">AI分析能力、会员体系、个性化推荐、智能预警</p>
+                    </div>
+                    <div class="border-l-4 border-success pl-4 py-2">
+                        <h4 class="font-medium">v1.2 (Q3 2026)</h4>
+                        <p class="text-sm text-gray-600 mt-1">量化策略中心、社区功能、持仓分析、移动端适配</p>
+                    </div>
+                    <div class="border-l-4 border-gray-400 pl-4 py-2">
+                        <h4 class="font-medium">v2.0 (Q4 2026)</h4>
+                        <p class="text-sm text-gray-600 mt-1">API开放平台、机构版服务、数据增值服务、多终端覆盖</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 附件 -->
+            <section id="section-10" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">十、附件</h2>
+                <div class="space-y-2 text-sm">
+                    <a href="#" class="flex items-center text-primary hover:underline">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        前端原型设计稿
+                    </a>
+                    <a href="#" class="flex items-center text-primary hover:underline">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        数据接口规范文档
+                    </a>
+                    <a href="#" class="flex items-center text-primary hover:underline">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        合规要求说明书
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 目录高亮逻辑
+        const sections = document.querySelectorAll('section[id]');
+        const tocLinks = document.querySelectorAll('aside nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tocLinks.forEach(link => {
+                link.classList.remove('toc-link-active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('toc-link-active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
